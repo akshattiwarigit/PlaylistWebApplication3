@@ -1,0 +1,36 @@
+﻿@using PlaylistWebApplication3.Models
+@model FavoriteModel
+@{
+    ViewData["Title"] = "FavoriteSong";
+    Layout = "~/Views/Shared/_userLayout1.cshtml";
+}
+
+<h3 class="mb-4">Add Favorite Song ❤️</h3>
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["success"]
+    </div>
+}
+
+<form asp-action="FavoriteSong" method="post" class="bg-dark p-4 rounded">
+
+    <div class="mb-3">
+        <label>Song Name</label>
+        <input asp-for="SongName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Artist Name</label>
+        <input asp-for="ArtistName" class="form-control" />
+    </div>
+
+    
+
+    <button type="submit" class="btn btn-success">
+        <i class="bi bi-heart"></i> Add to Favorites
+    </button>
+
+</form>
+

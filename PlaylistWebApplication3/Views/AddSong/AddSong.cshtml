@@ -1,0 +1,60 @@
+﻿@using PlaylistWebApplication3.Models
+@model AddSongModel
+
+@{
+    ViewData["Title"] = "Add Song";
+    Layout = "~/Views/Shared/_AdminLayout1.cshtml";
+}
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card p-4">
+                    <h3 class="text-center mb-4">
+                        <i class="bi bi-music-note-beamed"></i> Add New Song
+                    </h3>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success text-center">
+                            @TempData["Success"]
+                        </div>
+                    }
+
+                    <form asp-action="AddSong" method="post">
+
+                        <!-- Song Title -->
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">Song Title</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter Song Title" />
+                            <span asp-validation-for="Title" class="text-warning"></span>
+                        </div>
+
+                        <!-- Artist Name -->
+                        <div class="mb-3">
+                            <label asp-for="Artist" class="form-label">Artist Name</label>
+                            <input asp-for="Artist" class="form-control" placeholder="Enter Artist Name" />
+                            <span asp-validation-for="Artist" class="text-warning"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid mt-3">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-plus-circle me-2"></i> Add Song
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Validation Scripts -->
+    <partial name="_ValidationScriptsPartial" />
+

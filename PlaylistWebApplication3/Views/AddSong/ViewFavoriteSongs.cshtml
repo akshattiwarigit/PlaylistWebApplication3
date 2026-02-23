@@ -1,0 +1,48 @@
+﻿@model IEnumerable<PlaylistWebApplication3.Models.FavoriteModel>
+
+@{
+    ViewData["Title"] = "ViewFavoriteSongs";
+    Layout = "~/Views/Shared/_AdminLayout1.cshtml";
+}
+
+<h1>ViewFavoriteSongs</h1>
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.SongName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ArtistName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AddedBy)
+            </th>
+            <th>Action</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.SongName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ArtistName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AddedBy)
+            </td>
+
+                <td>
+                    <a asp-action="EditFavoriteSongs" asp-controller="AddSong" asp-route-id="@item.Id">Edit</a>|
+                    <a asp-action="DeleteFavouriteSongs" asp-controller="AddSong" asp-route-id="@item.Id">Delete</a>
+                </td>
+          
+        </tr>
+}
+    </tbody>
+</table>

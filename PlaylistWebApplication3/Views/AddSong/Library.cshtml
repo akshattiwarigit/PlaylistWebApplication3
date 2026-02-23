@@ -1,0 +1,42 @@
+﻿@model IEnumerable<PlaylistWebApplication3.Models.AddSongModel>
+
+@{
+    ViewData["Title"] = "Library";
+    Layout = "~/Views/Shared/_userLayout1.cshtml";
+}
+
+<h2 class="mb-4 text-white">🎵 Song Library</h2>
+
+<table class="table table-bordered table-striped bg-white text-dark">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Song Title</th>
+            <th>Artist</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int count = 1;
+        }
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@count</td>
+                    <td>@item.Title</td>
+                    <td>@item.Artist</td>
+                </tr>
+                count++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3" class="text-center">No Songs Available</td>
+            </tr>
+        }
+    </tbody>
+</table>
